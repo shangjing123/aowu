@@ -1,0 +1,348 @@
+/* 嗷呜 · 暖绿。空间、健康、收集和弹层共享日夜语义色。 */
+:root, body {
+ --paper:#fff9ed; --ink:#284529; --muted:#637250; --line:#e4e6ce;
+ --panel:#fffefa; --edge:var(--line); --fg:var(--ink); --quiet:var(--muted); --soft:#e8f3cf;
+ --green:#387743; --honey:#347441; --lime:#e3f5a8; --yellow:#e3f5a8; --peach:#ffedc7;
+ --grain:#f4f0dc; --rose:#b24b43; --sky:#286f71; --amber:#975311;
+ --lift:0 6px 24px #6f64200c; --float:0 5px 18px #413f1718;
+ --screen:#fffdf1ec; --shade:#26381cc9; --land:#f2f2dc;
+ color-scheme:light; font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+body[data-light=night]{
+ --paper:#232b1d; --ink:#fff8e5; --muted:#d3d8bd; --line:#495b39; --panel:#303d29;
+ --grain:#3a492f; --soft:#425831; --peach:#524521; --honey:#daf299;
+ --rose:#ffaea0; --sky:#abe2d7; --amber:#ffcf82; --screen:#2c3925ec;
+ --shade:#17210bd9; --land:#1c2519; color-scheme:dark;
+}
+html,body,body .app-shell,body.home-mode .app-shell {background:var(--paper);color:var(--ink)}
+body:not(.home-mode) {background:var(--paper)}
+body .app-shell, body.home-mode .app-shell {box-shadow:none}
+body .page:not(#home){padding-bottom:calc(114px + var(--safe))}
+body :focus-visible{outline:3px solid #9bba57;outline-offset:2px}
+body input,body select,body textarea{accent-color:var(--green)}
+body #toast{background:#304d2df5;color:#fffce8;border-radius:18px;box-shadow:var(--float);font-size:14px}
+body .bottom-nav,body.home-mode .bottom-nav,body.home-mode[data-light=day] .bottom-nav {
+ max-width:none;width:min(91%,354px);left:50%;transform:translateX(-50%);height:62px;display:flex;gap:3px;
+ background:var(--screen);border:1px solid color-mix(in srgb,var(--line) 74%,transparent);
+ padding:5px;border-radius:36px;backdrop-filter:blur(20px);box-shadow:0 7px 24px #49341420;
+}
+body .bottom-nav button[data-nav],body.home-mode[data-light=day] .bottom-nav button[data-nav] {
+ flex-direction:row;gap:7px;color:var(--quiet);height:100%;border-radius:30px;min-width:0;
+}
+body .bottom-nav button[data-nav].active,body.home-mode[data-light=day] .bottom-nav button[data-nav].active{
+ background:var(--green)!important;color:#fffef2
+}
+body .bottom-nav [data-nav] span{font-size:14px;font-weight:600;letter-spacing:.02em}
+body .bottom-nav .line-icon{width:20px;height:20px;stroke-width:1.85}
+.bottom-nav .active .line-icon{color:var(--lime)}
+
+/* 暖奶油浮层压住强光，留出中间的拖动区域。 */
+body.home-mode #room-wrap,body.home-mode #room-wrap[data-lens]{
+ --air:var(--ink);--pane:var(--screen);--dim:var(--quiet);--line:var(--edge);
+ --shadow:#53412817;background:var(--land);color:var(--air)
+}
+body[data-light=day] .ambient-field{background:radial-gradient(ellipse 78% 56% at 31% 29%,#fff8de,transparent),linear-gradient(160deg,#f5f3d8,#e9f3d2 54%,#ffefc7)}
+body[data-light=day] .ambient-field>i{opacity:.12;background:#efcf7e}
+body[data-light=night] .ambient-field{background:radial-gradient(ellipse at 40% 54%,#5a5b39,#293622 62%,#192113)}
+body.home-mode #room-wrap[data-lens=pet]:after{background:linear-gradient(180deg,#141c0d50,transparent 26%,transparent 65%,#32210558)}
+#room-wrap[data-lens=pet] .room-loading{background:linear-gradient(145deg,var(--soft),var(--paper));color:var(--ink)}
+#space-head .pet-identity b{font-weight:720;letter-spacing:.02em}
+#room-wrap[data-lens=pet] .pet-identity{color:#fffef5;text-shadow:0 1px 8px #201905a8}
+#room-wrap[data-lens=pet] #space-head #today-label{font-size:12px}
+#room-wrap .pet-identity .pet-face{box-shadow:0 0 0 2px #fffbe6dc,0 3px 8px #58462322;background-color:#ffefcd}
+body #room-wrap #space-head .light-pick{background:var(--screen);border:1px solid var(--edge);box-shadow:var(--lift);text-shadow:none}
+body #room-wrap #space-head .light-pick button{color:var(--quiet);font-size:12px}
+body #room-wrap #space-head .light-pick button[aria-pressed=true]{background:var(--green);color:#fff6c0}
+#space-head .collar-slot{width:52px;flex:none}
+#space-head .collar-entry{border-radius:18px;background:var(--screen);height:48px;box-shadow:var(--lift)}
+#space-head .collar-visual{position:absolute;top:-5px;left:-1px}
+#space-head .collar-name{bottom:-4px;left:0;right:0;text-align:center}
+#space-head .collar-entry[data-online] .collar-name em{display:inline-flex;font-size:10px;line-height:15px;border-radius:8px;background:#365e35;color:#fff9e9;padding:0 5px;white-space:nowrap}
+#space-head .collar-entry[data-online=false] .collar-name em{background:#796844}
+#room-wrap[data-lens] #space-head .space-stats{
+ background:var(--screen);border-color:color-mix(in srgb,var(--edge),transparent 30%);color:var(--ink);
+ box-shadow:var(--float);padding:12px 0 14px;backdrop-filter:blur(20px)
+}
+#room-wrap[data-lens] .metric span{color:var(--quiet);font-size:12px}
+#room-wrap[data-lens] .metric b{font-size:clamp(15px,4.4vw,18px);font-weight:670}
+#room-wrap .metric em{font-size:10px}
+body #room-wrap[data-lens] #space-head .metric.m-status,.page .metric.m-status{--tone:var(--honey)}
+body #room-wrap[data-lens] #space-head .metric.m-heart,.page .metric.m-heart{--tone:var(--rose)}
+body #room-wrap[data-lens] #space-head .metric.m-meal,.page .metric.m-meal{--tone:var(--amber)}
+body #room-wrap[data-lens] #space-head .metric.m-water,.page .metric.m-water{--tone:var(--sky)}
+#room-wrap #space-foot .lens-picker #choose-view,#room-wrap #space-foot .view-chips button.stock-chip,
+#room-wrap[data-lens] #space-foot .tool-dock .tool-btn svg{
+ background:var(--screen);color:var(--ink);border:1px solid var(--edge);box-shadow:var(--float)
+}
+#room-wrap[data-lens] #space-foot .view-chips .stock-chip svg{color:var(--amber)}
+body #room-wrap #space-foot .lens-strip{background:var(--panel);border:1px solid var(--edge);color:var(--ink)}
+body #room-wrap #space-foot .lens-strip button[data-camera]{color:var(--ink)}
+body #room-wrap #space-foot .lens-strip button[aria-pressed=true]{background:var(--soft);color:var(--honey)}
+#room-wrap[data-lens] #space-foot .tool-dock .tool-btn svg{color:var(--honey);width:43px;height:43px}
+body[data-light=day] #room-wrap #space-foot .tool-btn[data-action=feed] svg{background:#ffefbf;color:#8a4a14}
+#room-wrap #space-foot .tool-btn span{font-weight:650;font-size:12px}
+#room-wrap[data-lens=pet] #space-foot .tool-btn span{color:#fff; text-shadow:0 1px 4px #30220bd9,0 0 7px #1f1505}
+/* 左下角的心声像小宝发来的短消息。始终保留最近两句，给小屋留出视野。 */
+#live-event .pet-line{
+ display:flex;align-items:center;gap:8px;max-width:min(100%,20em);min-height:41px;padding:6px 14px 6px 6px;
+ border:1px solid #fffde031;border-radius:21px 21px 21px 9px;
+ color:#fffef4;background:#203b26e0;box-shadow:0 3px 10px #1f331216;
+ -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);text-align:left;
+ font:500 14px/1.48 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+ white-space:normal;cursor:pointer;animation:voice-in .38s cubic-bezier(.2,.76,.23,1);
+ transition:opacity .34s;
+}
+#live-event .pet-line i{
+ flex:none;display:block;width:29px;height:29px;border-radius:50%;
+ background:#ffedc8 url(assets/corgi-atlas-v4.png) 4% 1%/398% 398% no-repeat;
+}
+#live-event .pet-line span{min-width:0;overflow-wrap:anywhere;text-wrap:wrap}
+#live-event .pet-line em{display:inline-block;max-width:100%;font:inherit;vertical-align:top}
+#live-event .pet-line strong{color:#e1f6a6;font-weight:700}
+#live-event .pet-line b{font-weight:inherit}
+#live-event .pet-line:not(:last-child){opacity:.8;background:#253825db}
+#live-event .pet-line:is(:hover,:focus-visible){opacity:1;background:#244427f5}
+@keyframes voice-in{from{opacity:0;transform:translateY(12px)}}
+@media(max-width:374px){#live-event .pet-line{font-size:13px;padding-right:11px;gap:6px}}
+@media(max-height:510px){#live-event .pet-line:not(:last-child){display:none}}
+@media(prefers-reduced-motion:reduce){#live-event .pet-line{animation:none;transition:none}}
+@media(max-width:370px){
+ #space-head .profile-line{gap:6px}#space-head .pet-identity{gap:7px}
+ #space-head .light-pick button{width:29px}
+ #space-head .light-pick button:first-child{width:34px}
+ #space-head .pet-identity b{font-size:17px}
+ #space-head .pet-face{height:34px;width:34px}
+ #room-wrap[data-lens] .metric span{font-size:11px}
+ #room-wrap[data-lens] .metric b{font-size:14px}
+}
+@media(max-height:730px){
+ #room-wrap[data-lens] #space-head .space-stats{padding:6px 0 9px;margin-top:4px}
+ #room-wrap[data-lens] #space-foot .tool-dock .tool-btn svg{width:36px;height:36px}
+}
+
+/* 项圈页沿用离家陪伴版的产品图。设备状态和手动日记分别标注来源。 */
+#health .health-head {margin:1px 1px 15px}
+#health .health-head h1{font-size:26px;font-weight:740;line-height:1.2}
+.link-device {border-radius:25px;overflow:hidden;background:var(--panel);box-shadow:var(--lift);margin-bottom:17px}
+.link-photo,.link-sample {background:linear-gradient(93deg,#1624099e,transparent 64%),url(assets/pulselink.png) 53% 52%/cover no-repeat,#354627}
+.link-photo {
+ display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:17px;
+ padding:18px 20px;aspect-ratio:1.60;color:#fffef2;min-height:193px;
+}
+.link-mode{font-size:12px;display:flex;align-items:center;gap:7px;font-weight:560}
+.link-mode i{background:#e6f69a;width:7px;height:7px;border-radius:50%;box-shadow:0 0 8px #e3ffb880}
+.link-device:not([data-state=demo]) .link-mode i{background:#ffdea4}
+.link-device[data-state=search] .link-mode i{animation:pulse-line .95s infinite}
+.link-photo h2{font:730 clamp(26px,6vw,33px)/1.15 system-ui,sans-serif;letter-spacing:-1.2px;color:#fffef5;margin:0}
+.link-photo p{font-size:13px;font-weight:540;letter-spacing:.04em;line-height:1.5;margin:4px 0 0;color:#ffffedf0}
+.link-actions,.link-footer{display:flex;align-items:center;gap:8px}
+#health .link-actions button{height:35px;border-radius:18px;color:#fffced;background:#20331e80;border:1px solid #fff9e582;padding:0 13px;backdrop-filter:blur(8px);font-size:12px;line-height:18px;font-weight:560}
+#health .link-actions [data-link=demo]{background:var(--lime);color:#20391b;border-color:transparent}
+#health .link-device button.link-readings{display:grid;grid-template-columns:repeat(3,1fr);width:100%;padding:18px 0 14px;align-items:center;color:var(--ink)}
+.link-readings span{display:grid;justify-content:center;gap:5px}
+.link-readings span+span{border-left:1px solid var(--line)}
+.link-readings strong{font-size:23px;font-weight:710;letter-spacing:-.7px;line-height:1.2;font-variant-numeric:tabular-nums}
+.link-readings small{display:flex;align-items:center;gap:4px;justify-content:center;color:var(--quiet);font-size:12px}
+.link-readings .line-icon{width:15px;height:15px;color:var(--honey)}
+.link-device[data-state=demo] .link-readings span:last-child .line-icon{color:var(--rose);animation:pulse-line 1.4s infinite}
+#health .link-device .link-more{border-top:1px solid var(--edge);width:calc(100% - 32px);margin:0 16px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--quiet);min-height:41px;text-align:left;gap:6px}
+.link-more b{color:var(--honey);display:flex;gap:1px;align-items:center;white-space:nowrap}
+.link-more svg{width:14px}
+#health .ai-entry{background:linear-gradient(108deg,#dff2bf,#edf4c3 60%,#ffebbd);color:#284529;padding:14px 15px;gap:11px;border-radius:21px}
+#health .ai-entry .ai-orb,.chat-header .ai-orb{background:linear-gradient(130deg,#7ea750,#3c7741);color:#fff5b9;box-shadow:0 5px 11px #708c4725;width:41px;height:41px}
+.ai-orb .line-icon{fill:#fff4b6;stroke:#fff4b6;width:23px;height:23px}
+.ai-entry em{font-weight:600;vertical-align:2px;font-size:11px;color:#376a31;background:#ffffff84;border-radius:10px}
+.ai-entry strong{font-size:16px}
+.ai-entry small{color:#606b45;font-size:12px}
+body[data-light=night] #health .ai-entry{background:#40582f;color:var(--ink)}
+body[data-light=night] .ai-entry small{color:var(--muted)}
+#health .section-line{margin:17px 0 9px}
+#health .health-grid .metric{padding:13px 15px;background:var(--panel);box-shadow:var(--lift);border:0;border-radius:18px}
+#health .health-grid .metric span{font-size:13px}
+#health .metric[data-sim] span:after{color:var(--honey);background:var(--soft);padding:0 7px;border-radius:8px;font-size:11px}
+#health .health-grid .metric small{font-size:12px}
+#health .health-grid .metric b{font-weight:700;margin-top:4px}
+#health .entry-pair button{background:var(--soft);color:var(--honey);border-radius:24px}
+#health .entry-pair .accent,#collect-head .accent,#history .days button[aria-pressed=true]{background:var(--green);color:#fffef3}
+#history .sim-label{background:var(--soft);color:var(--honey)}
+body .section-line h2{font-size:19px;font-weight:680}
+#health .care-menu svg,#basic-settings .care-menu svg{color:var(--quiet)}
+.care-menu{box-shadow:var(--lift);border:0}
+body :is(.page-bar,#history,#collect-head) .circle-btn{background:var(--panel);color:var(--honey)}
+#collect-head .pet-card{background:radial-gradient(ellipse 56% 122% at 96% 100%,#ffdfa6,transparent),linear-gradient(125deg,#e4f3ce,#e9f4bb);color:#284529}
+#card-text p,#card-text span{color:#527047}
+#collect-head .avatar-cta{background:var(--green);color:#fffbe8}
+#jar .physics-jar-stage{background:#b4cd8d;border-radius:30px;margin:12px 0;overflow:hidden}
+#jar :is(.jar-caption,.jar-caption b,.section-heading h2,.sensitivity-control,.jar-help){color:var(--ink)}
+#jar :is(.jar-play-controls,.jar-form-tabs) button{background:var(--panel);color:var(--ink);border:1px solid var(--edge);font-size:12px}
+#jar :is(.jar-play-controls,.jar-form-tabs) :is(.selected,.active,[aria-pressed=true]),#jar .jar-play-controls [data-action=motion]{background:var(--soft);color:var(--honey);border-color:var(--line)}
+#jar #trial-label,#jar .jar-stage-hint,#jar #sensitivity-value{color:var(--honey)}
+#jar #jar-sensitivity{accent-color:var(--green)}
+body[data-light=night] #jar .physics-jar-stage{background:#35432e}
+@media (min-width:900px){
+ body[data-page=health] .app-shell{max-width:1050px}
+ body[data-page=health] #health.active{display:grid;grid-template-columns:minmax(385px,1.08fr) minmax(370px,1fr);column-gap:40px;align-items:start;padding:44px 30px 126px}
+ #health .health-head{grid-column:1 / -1;margin-bottom:24px}
+ #health .link-device{grid-column:1;grid-row:2 / span 4;margin:0}
+ #health .link-photo{aspect-ratio:1.7}
+ #health .link-readings strong{font-size:26px}
+ #health .ai-entry{grid-column:2;grid-row:2}
+ #health .ai-entry+.section-line{grid-column:2;grid-row:3;margin:12px 0 7px}
+ #health .health-grid{grid-column:2;grid-row:4}
+ #health .entry-pair{grid-column:2;grid-row:5}
+ #health .entry-pair+.section-line,#health .care-menu{grid-column:1 / -1}
+ #health .care-menu{display:grid;grid-template-columns:repeat(2,1fr);column-gap:20px;padding:0 8px}
+ #health .care-menu button:nth-child(2){border-top:0}
+}
+@media(max-width:365px){
+ .link-photo{gap:13px;padding:15px}
+ #health .link-device .link-more{font-size:11px}
+ #health .health-grid .metric{padding:11px}
+}
+@media(prefers-reduced-motion:reduce){.link-device *{animation:none!important}}
+
+/* 弹层内的表单、照片、问答与项圈详情始终跟随同一主题。 */
+#overlay{background:#1d2b175e;backdrop-filter:blur(6px)}
+#overlay .sheet,#overlay .sheet-footer,#overlay .sheet-header{color:var(--ink);background:var(--paper);border-color:var(--edge)}
+#overlay .sheet{box-shadow:0 -8px 40px #29340719}
+#overlay :is(.sheet-header h2,.sheet-content h3,.sheet-header .icon-button,.scene-modes,.field>span,.check-row,.chat-header h3,.avatar-intro h3){color:var(--ink)}
+#overlay :is(.sheet-subtitle,.privacy-note,.help-line,.scan-intro p,.scan-steps,.about-notes,.chat-header p,.chat-header small,.avatar-intro p,.brush-control,.link-note),body :is(.page-title p,.pet-summary p,.info-card p,.record-date,.detail-body p,.record-info p,.plan-card p){color:var(--quiet)}
+#overlay :is(input:not([type=range],[type=checkbox],[type=color]),textarea,select),.compare-grid select{background:var(--panel);border-color:var(--edge);color:var(--ink)}
+#overlay :is(input,textarea)::placeholder{color:var(--muted);opacity:.88}
+#overlay :is(input:focus,textarea:focus,select:focus){outline-color:var(--green);border-color:var(--green)}
+body :is(.pet-summary,.info-card,.about-block,.timeline-card,.plan-card,.sticker-tile,.care-scope,.empty-state,.record-info,.detail-body,.sensor-grid>div){
+ color:var(--ink);background:var(--panel);border-color:var(--edge)
+}
+body :is(.pet-summary b,.info-card b,.record-info h3,.plan-card h3,.detail-body h3,.care-scope h3){color:var(--ink)}
+body .plan-actions{border-color:var(--edge)}
+body :is(.text-button,.plan-actions button,.plan-due,.pill-button .icon,.sheet-footer .text-button){color:var(--honey)}
+body :is(.secondary-button,.pill-button,.filter-row button,.care-scope>div span,.observation-chips span,.small-tag,.segmented,.segmented button,.crop-tools button,.style-choices button,.refine-tools button){background:var(--grain);color:var(--ink);border-color:var(--edge)}
+body :is(.primary-button,.primary-button.yellow,.filter-row button.selected,.segmented button.selected,.crop-tools button.active,.style-choices button.selected,.refine-tools button.selected),#overlay .sheet-footer .primary-button{
+ background:var(--green);color:#fffef3;border-color:transparent;box-shadow:none
+}
+body .record-visual{background:var(--soft)!important}
+#overlay .link-status,#overlay .sensor-grid span,#overlay .sensor-grid small{color:var(--muted)}
+#overlay .link-status b{color:var(--honey)}
+#overlay .link-status b:before{background:#74ae5f;box-shadow:none}
+#overlay .link-status span{max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#overlay .pulse-card{background:linear-gradient(135deg,#fff1df,#ffe6cf);color:#65362a;border:0}
+#overlay .pulse-card :is(span,small){color:#864433}
+#overlay #pulse-chart{color:#c25243}
+body[data-light=night] #overlay .pulse-card{background:#513a30;color:#ffefdf}
+body[data-light=night] #overlay .pulse-card :is(span,small,#pulse-chart){color:#ffbcaa}
+.link-footer{width:100%;flex-wrap:wrap;justify-content:center}
+#sheet-footer .link-footer button{font-size:14px;font-weight:600;flex:1;white-space:nowrap;padding:10px 7px;border:0;border-radius:24px;min-height:44px;margin:0;line-height:1.25}
+#sheet-footer .link-footer button[data-link]{background:var(--soft);color:var(--honey)}
+.link-footer button:first-child:nth-last-child(3){flex-basis:100%!important}
+#overlay .pair-offline h3{text-align:center;font-size:19px;margin:16px 0 6px}
+.pair-offline p{margin:0 auto 8px;text-align:center;color:var(--quiet);font-size:14px;line-height:1.65;max-width:300px}
+.link-sample{height:145px;background-position:right 54%;background-size:125% auto;border-radius:20px}
+#overlay .chat-q{background:var(--green);color:white}
+#overlay .chat-a,#overlay .chat-a p{background:var(--panel);color:var(--ink);border-color:var(--edge)}
+#overlay .chat-a a,#overlay .chat-a button{color:var(--honey)}
+#overlay #ask-form{background:var(--panel);border-color:var(--edge)}
+#overlay #ask-form button{background:var(--green);color:white}
+#overlay #sheet-footer .prompts button{background:var(--soft);color:var(--ink)}
+#overlay :is(.danger-button,#daily-form .danger-button){color:var(--rose)}
+
+/* 旧版的深底控件也要服从每个页面的日夜切换。 */
+#jar .jar-play-controls .pill-button,#jar .jar-form-tabs button{
+ background:var(--panel);color:var(--ink);border:1px solid var(--edge)
+}
+#jar .jar-play-controls [data-action=motion].on,#jar .jar-play-controls [data-action=motion],#jar .jar-form-tabs button.selected{
+ background:var(--soft);color:var(--honey);border-color:var(--edge)
+}
+#jar .jar-form-tabs button span,#jar .sticker-tile p{color:var(--ink)}
+#jar .jar-form-tabs button.selected span,#jar .jar-caption #trial-label{color:var(--honey)!important}
+#jar .jar-form-tabs button svg{color:var(--honey)}
+#jar .jar-stage-hint{background:var(--screen);padding:4px 10px;border-radius:20px}
+#overlay :is(.care-hero>span,.care-hero p,.health-overview p,.health-overview span,.hardware-note small,.scene-modes span,.theme-card small,.oak-tour small,.chat-header p,.field em,.loading-state p,.scan-simple p,.success-title p,.step-indicator,.success-meta,.page-indicator){color:var(--quiet)}
+#overlay :is(.health-overview,.care-hero,.hardware-note,.oak-tour,.scan-prompts span,.course-progress,.color-controls label,.theme-card){
+ background:var(--panel);color:var(--ink);border-color:var(--edge)
+}
+#overlay .care-hero{border-radius:20px;padding:16px;background:var(--soft)}
+#overlay .care-hero strong,#overlay .care-hero strong small{color:var(--honey)}
+#overlay .hardware-note{padding:14px 16px;background:var(--soft);border:0;font-size:14px}
+#overlay .hardware-note small{font-size:12px;line-height:1.65}
+#overlay .health-overview{border-left:4px solid var(--health);padding:17px}
+#health-form~.text-button{margin:6px 12px 4px 0;font-size:14px}
+#overlay :is(.step-dots .filled,.theme-card.selected .theme-check,.page-indicator span){background:var(--green);color:#fff}
+#overlay .theme-card strong{color:var(--ink)}
+#overlay .theme-card.selected{background:var(--soft);border-color:var(--honey)}
+#overlay .theme-preview{background:radial-gradient(ellipse at center,#879c562a,transparent)}
+#overlay .theme-check{background:var(--screen);color:var(--ink)}
+#overlay .success-meta span{background:var(--soft);color:var(--honey)}
+#overlay .brush-control input{accent-color:var(--green)}
+#overlay .sticker-preview{background-color:#385430;background-image:radial-gradient(#f9efbb38 1px,transparent 1px);background-size:13px 13px}
+#overlay .loading-state .loader{border-color:var(--edge);border-top-color:var(--green)}
+#overlay .success-actions button{color:var(--ink)}
+body .care-scope{padding:18px;border-radius:20px}
+body:not(.home-mode)::after{
+ content:"";position:fixed;bottom:0;left:0;right:0;height:calc(91px + var(--inset));
+ pointer-events:none;background:linear-gradient(transparent,var(--paper) 23%);z-index:14
+}
+body:not(.home-mode) .bottom-nav{z-index:15}
+@media(max-width:899px){
+ #health .health-head{margin:0 1px 12px}
+ #health .health-head h1{font-size:24px}
+ #health .link-device{margin-bottom:13px}
+ #health .link-photo{aspect-ratio:1.72;gap:14px}
+ #health .link-device button.link-readings{padding:14px 0 12px}
+ #health .link-device .link-more{min-height:37px}
+ #health .ai-entry{padding:11px 15px}
+ #health .section-line{margin:12px 0 7px}
+ #health .health-grid .metric{padding:11px 14px}
+ #health .health-grid .metric b{font-size:22px}
+}
+@media(min-width:900px){
+ body[data-page=health]::after{display:none}
+ body[data-page=health] .bottom-nav{position:absolute;top:36px;bottom:auto;width:330px;box-shadow:0 3px 15px #877b320b}
+ body[data-page=health] #health.active{padding-bottom:44px}
+ body.home-mode .app-shell:has([data-lens=room]){width:100%;max-width:none;min-height:0}
+ body.home-mode #room-wrap[data-lens=room]{min-height:0}
+ body.home-mode #room-wrap[data-lens=room] #room-scene{inset:32px 0 77px}
+ #room-wrap[data-lens=room] #space-head{width:350px;right:auto;left:32px;top:24px}
+ #room-wrap[data-lens=room] #space-foot{left:32px;right:32px}
+ #room-wrap[data-lens=room] .view-chips{top:182px;width:350px}
+ #room-wrap[data-lens=room] #live-event,#room-wrap[data-lens=room] .tool-dock{bottom:40px}
+}
+@media(max-width:359px){
+ #health .link-device .link-more{width:calc(100% - 20px);margin:0 10px}
+ #health .link-actions button{padding:0 10px}
+ #health .ai-entry{gap:8px;padding:12px}
+ #health .ai-entry small{line-height:1.5}
+ #jar .jar-play-controls .pill-button{padding:9px;font-size:11px}
+}
+
+
+/* 相册取色、空间采集与小屏安全区。 */
+#overlay .scan-result,#overlay .floor-photo{background:radial-gradient(ellipse at 45% 28%,var(--paper),var(--soft));border-color:var(--line)}
+#overlay .sample-color,#overlay .field small,#overlay .plan-actions button,#overlay .scan-prompts span{color:var(--honey)}
+#overlay .scan-simple .space-capture-visual{background:linear-gradient(125deg,var(--panel),var(--soft));border-color:var(--line)}
+#overlay .scan-simple .space-capture-visual img{filter:hue-rotate(204deg) saturate(.75) drop-shadow(0 8px 10px #354f1e20)}
+#overlay .scan-simple .scan-prompts span{font-weight:570;background:var(--soft);font-size:12px}
+#overlay .sheet-subtitle{overflow-wrap:anywhere}
+#overlay .link-status span{overflow:hidden;text-overflow:ellipsis}
+#overlay .link-footer [data-link=demo]{background:var(--lime);color:#244425}
+body[data-light=night] #health .ai-entry em{background:#daefb3;color:#274126}
+@media (max-width:899px){
+ body:not(.home-mode)::after{height:calc(101px + var(--inset));background:linear-gradient(transparent,var(--paper) 22%)}
+}
+@media (max-width:350px) {
+ #space-head .pet-identity span small {font-size:10px;overflow:hidden;text-overflow:ellipsis}
+ #space-head .profile-line{gap:4px}
+ #room-wrap #space-head .light-pick button{width:27px}
+ #room-wrap #space-head .light-pick button:first-child{width:32px}
+ #space-head .pet-identity{gap:6px}
+ #space-head,#space-foot{left:12px;right:12px}
+ #health .health-grid .metric{padding-inline:10px}
+ #health .health-grid .metric span{font-size:12px}
+ #health .health-grid .metric small{font-size:11px}
+ .link-mode{font-size:11px}
+ .link-photo{background-position:47% center}
+ .link-photo h2{font-size:23px}
+ #health .link-actions {gap:5px}
+ #health .link-actions button{padding:0 8px}
+ #room-wrap #space-foot .tool-dock{gap:6px}
+}
+

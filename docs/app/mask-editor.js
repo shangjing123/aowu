@@ -1,0 +1,10 @@
+export function createMaskEditor(canvas,original,cutout,onChange=()=>{}){
+ const W=original.width,H=original.height;canvas.width=W;canvas.height=H;const ctx=canvas.getContext('2d'),work=document.createElement('canvas');work.width=W;work.height=H;const wc=work.getContext('2d');wc.drawImage(cutout,0,0,W,H);const initial=wc.getImageData(0,0,W,H),history=[];let mode='erase',size=18,down=false,last=null;
+ function draw(){ctx.clearRect(0,0,W,H);ctx.drawImage(work,0,0);onChange(history.length>0);}
+ function p(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H,r:size/r.width*W};}
+ function stamp(a,b){const distance=Math.hypot(b.x-a.x,b.y-a.y),steps=Math.max(1,Math.ceil(distance/Math.max(1,b.r/3)));for(let i=0;i<=steps;i++){const x=a.x+(b.x-a.x)*i/steps,y=a.y+(b.y-a.y)*i/steps;wc.save();wc.beginPath();wc.arc(x,y,b.r,0,Math.PI*2);wc.clip();if(mode==='erase')wc.clearRect(x-b.r-1,y-b.r-1,b.r*2+2,b.r*2+2);else wc.drawImage(original,0,0);wc.restore();}draw();}
+ canvas.addEventListener('pointerdown',e=>{e.preventDefault();canvas.setPointerCapture(e.pointerId);history.push(wc.getImageData(0,0,W,H));if(history.length>12)history.shift();last=p(e);down=true;stamp(last,last);});
+ canvas.addEventListener('pointermove',e=>{if(!down)return;const next=p(e);stamp(last,next);last=next;});
+ const end=()=>{down=false;last=null};canvas.addEventListener('pointerup',end);canvas.addEventListener('pointercancel',end);draw();
+ return{setMode(v){mode=v;canvas.dataset.brush=v},setSize(v){size=Number(v)},undo(){const image=history.pop();if(image){wc.putImageData(image,0,0);draw();}},reset(){history.push(wc.getImageData(0,0,W,H));wc.putImageData(initial,0,0);draw()},output(){const px=wc.getImageData(0,0,W,H).data;let count=0;for(let i=3;i<px.length;i+=4)if(px[i]>30)count++;if(count<80)throw new Error('贴纸已经被擦空了，撤销一步或补回一点再继续。');const out=document.createElement('canvas');out.width=W;out.height=H;out.getContext('2d').drawImage(work,0,0);return out;}};
+}

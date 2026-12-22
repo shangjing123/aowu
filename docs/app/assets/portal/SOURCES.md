@@ -1,0 +1,2 @@
+[Pexels 40919656 · Cozy Living Room with Coffee Cup on Table](https://www.pexels.com/video/cozy-living-room-with-coffee-cup-on-table-40919656/) · [Pexels License](https://www.pexels.com/license/).
+Muted, retimed loop at 810 × 1440. The scene uses approximate depth for the coffee table and sofa and a matching poster. The live camera and collar data are simulations. The source is not footage recorded by a pet.

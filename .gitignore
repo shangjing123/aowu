@@ -1,0 +1,21 @@
+# Local secrets must never enter the Pages tree or the repository.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+node_modules/
+__pycache__/
+*.py[cod]
+output/
+.venv/
+.DS_Store
+*.log
+*.zip
+*.tar*
+*.sqlite*
+cookies*
+*.local.json
+.sites-runtime/
+

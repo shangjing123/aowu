@@ -1,0 +1,108 @@
+*{box-sizing:border-box}
+:root{--forest:#17462f;--leaf:#286341;--pale:#f9fbe9;--paper:#fffef8;--ink:#49604c}
+body{margin:0;background:var(--paper);color:var(--forest);font:500 16px/1.7 "PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:#192b1715}
+button{background:none;border:0;padding:0}
+:focus-visible{outline:3px solid #ec9824;outline-offset:5px}
+svg{display:block;width:1.35em;height:1.35em}
+.wrap{width:min(86%,1176px);margin:auto}
+.intro{position:relative;background:linear-gradient(172deg,#fbfced 14%,#f6fbe3 56%,#eff6c8);overflow:hidden;isolation:isolate}
+header,.brand,nav,.github,.cta,.actions,footer,article a,.choices,.choices button,footer a{display:flex;align-items:center}
+header{height:104px;gap:54px;position:relative;z-index:1}
+.brand{gap:10px;font-size:25px;font-weight:850;letter-spacing:-1px;line-height:1;color:var(--forest);margin-right:auto}
+.brand span{font:bold 20px/1 ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;font-weight:900;letter-spacing:-.7px;margin-left:-3px}
+nav{gap:42px;font-size:16px;font-weight:600}
+.github{gap:9px;line-height:1.3;font-weight:670;padding:11px 19px;border:1.5px solid #285a4047;border-radius:40px}
+.github svg:last-child,footer a:last-child svg{width:15px;height:15px}
+.github:hover{background:#e9f2cd}
+nav a:hover,footer a:hover,article a:hover{text-decoration:underline;text-underline-offset:6px}
+.meadow{position:absolute;inset:auto 0 -1px;height:41%;z-index:-1;background:center bottom/100% 100% no-repeat url("assets/meadow.svg")}
+.hero{display:grid;grid-template-columns:49% 51%;position:relative;height:clamp(590px,49vw,740px);align-items:center;margin:0 auto}
+.copy{align-self:center;padding-bottom:17%;padding-left:2%}
+h1{font-weight:850;font-size:clamp(56px,5.74vw,82px);line-height:1.21;letter-spacing:-.035em;position:relative;width:max-content}
+h1 svg{position:absolute;top:100%;width:84%;height:auto;left:-2%;transform:rotate(-1deg)}
+.copy p{font-size:clamp(16px,1.38vw,20px);font-weight:500;color:var(--ink);margin:38px 0 35px;line-height:1.85}
+.actions{gap:21px}
+.actions span{font-size:14px;color:#54694e}
+.cta{width:max-content;font-size:18px;font-weight:700;letter-spacing:.3px;color:white;gap:22px;padding:16px 29px;background:var(--leaf);border-radius:50px;box-shadow:0 5px 0 #163e2b;line-height:1.45;transition:transform .17s,background .17s}
+.cta:hover{transform:translateY(-2px);background:#35734e}
+.cta:active{transform:translateY(3px);box-shadow:0 2px 0 #163e2b}
+.friend{position:relative;width:100%;height:100%}
+.bubble{position:absolute;width:max-content;max-width:17em;right:24%;bottom:75%;transform:rotate(-5deg);padding:17px 52px 17px 24px;color:var(--forest);font-size:clamp(16px,1.4vw,20px);font-weight:650;background:#fff;box-shadow:0 8px 28px #6a87431c;border-radius:28px;line-height:1.5;z-index:2;pointer-events:none}
+.bubble:after{content:"";position:absolute;top:calc(100% - 1px);right:21%;width:32px;height:23px;clip-path:polygon(0 0,76% 0,100% 100%,36% 51%);background:white}
+.bubble svg{position:absolute;top:24%;right:7%;transform:rotate(12deg);width:1.15em}
+.dog{position:absolute;bottom:14%;left:50%;transform:translateX(-50%);width:68%;max-width:min(68%,clamp(327px,28.4vw,430px));aspect-ratio:1;border-radius:50%;touch-action:manipulation}
+.pose{display:block;width:100%;height:100%;background:url("app/assets/corgi-atlas-v4.png") 0 0/300% auto no-repeat}
+.pose[data-mood="happy"]{background-position:100% 100%}
+.pose[data-mood="run"]{background-position:0% 50%}
+.shadow{width:57%;position:absolute;bottom:12.5%;left:23%;background:radial-gradient(ellipse,#607b3977,transparent 70%);height:9%}
+.rays{position:absolute;top:29%;width:11%;height:auto;right:12%;pointer-events:none}
+.ball{width:13%;border-radius:50%;position:absolute;right:12%;bottom:14%}
+.ball:before{content:"";position:absolute;inset:80% -20% -10% -20%;border-radius:50%;background:radial-gradient(ellipse,#5c7f4080,transparent 72%)}
+.ball svg{width:100%;height:auto;position:relative;transform:rotate(13deg);transition:transform .25s}
+.ball:hover svg{transform:rotate(40deg)}
+.pat{position:absolute;bottom:24%;left:0;color:#3e6c38;font-size:16px;font-weight:650;display:flex;align-items:center;gap:10px;transform:rotate(-9deg);padding:10px}
+.pat svg{width:42px;height:auto}
+.tour{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding:100px 2% 120px}
+.tour-copy{grid-column:2;grid-row:1}
+.preview{grid-area:1/1;display:grid;place-items:center;isolation:isolate;position:relative}
+.preview:before,.preview:after{content:"";position:absolute;aspect-ratio:1;z-index:-1}
+.preview:before{width:93%;background:#e6f2c0;border-radius:43% 57% 48% 52% / 60% 47% 53% 40%;transform:rotate(-18deg)}
+.preview:after{right:4%;top:12%;width:14%;background:url("assets/paw.svg") center/contain;transform:rotate(16deg);box-shadow:0 12px 14px #2d521921;border-radius:33%;z-index:1;pointer-events:none}
+.device{width:min(64%,272px);padding:7px;border-radius:42px;background:#223b2d;box-shadow:0 23px 28px -14px #17381e40}
+.device img{width:100%;display:block;height:auto;border-radius:35px}
+h2{font-size:clamp(32px,3.4vw,48px);font-weight:800;line-height:1.25;letter-spacing:-.045em}
+.choices{margin:36px 0;gap:5px;padding:6px;background:#ecf3df;border-radius:45px;width:fit-content}
+.choices button{gap:6px;padding:9px 20px;border-radius:40px;font-weight:600}
+.choices img{width:21px;filter:brightness(.5) saturate(.6)}
+.choices button[aria-pressed=true]{background:#286341;color:white}
+.choices button[aria-pressed=true] img{filter:brightness(0) invert(1)}
+h3{font-size:24px;letter-spacing:-.02em}
+article p,details p{line-height:1.9;color:var(--ink);max-width:25em;font-size:17px;margin:14px 0 24px}
+article a,footer a{gap:6px}
+article a{font-size:17px;font-weight:bold;color:var(--leaf);width:max-content}
+#faq{background:#eff6e3}
+.questions{display:grid;grid-template-columns:38% 62%;padding:84px 2% 94px}
+summary{padding:20px 0;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px;font-weight:650;font-size:18px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';flex-shrink:0;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#daeac6;font:500 24px/1 system-ui,sans-serif}
+details[open] summary:after{content:'−'}
+details{border-bottom:1px solid #18492a24}
+details p{margin-top:0;max-width:36em;font-size:16px}
+details a{text-decoration:underline}
+footer{padding:40px 0;gap:32px}
+footer .brand{font-size:21px}
+footer .brand span{font-size:17px}
+@media(min-width:1700px){.meadow{background-size:100% 100%}}
+@media(max-width:1020px){
+ .wrap{width:91%}.pat{left:-7%;font-size:14px}.pat svg{width:30px}.rays{right:7%;top:34%}
+ .bubble{bottom:69%;right:22%}.dog{bottom:15%;width:76%;max-width:320px}
+ .desktop{display:none}.copy p{max-width:21em}.actions{gap:15px}.cta{font-size:16px;padding:15px 21px;gap:12px}
+ .tour{padding-inline:0;gap:4%}.choices button{padding:9px 15px}
+}
+@media(max-width:760px){
+ .wrap{width:89%}header{height:75px;gap:12px}.brand{font-size:21px;gap:8px}.brand span{font-size:16px}.brand img{width:36px;height:36px}
+ nav{display:none}.github{font-size:14px;padding:9px 14px;gap:7px}.github svg:last-child{width:12px}
+ .hero{display:flex;flex-direction:column;align-items:center;height:auto;margin-top:26px}
+ .copy{text-align:center;padding:0}
+ h1{font-size:clamp(43px,11.8vw,63px);margin:auto;letter-spacing:-.03em;padding-left:.65em}
+ h1 svg{width:79%;left:7%}
+ .copy p{font-size:15px;max-width:22em;line-height:1.7;margin:25px auto 21px;text-wrap:balance}
+ .desktop{display:block}.actions{justify-content:center}.actions span{display:none}.cta{font-size:16px;gap:19px;padding:13px 24px}
+ .friend{width:min(100%,440px);height:clamp(355px,93vw,424px);margin-top:18px}
+ .dog{bottom:12%;width:64%;max-width:253px}.bubble{bottom:76%;right:20%;font-size:14px;padding:10px 35px 10px 16px;line-height:1.4;border-radius:21px}
+ .bubble:after{height:14px;width:24px}.ball{right:6%;bottom:11%;width:14%}
+ .rays{top:31%;right:10%;width:10%}.shadow{bottom:10%}
+ .meadow{height:clamp(220px,51vw,320px);background-size:164% 100%;background-position:44% bottom}
+ .pat{bottom:21%;left:-4%;padding:8px;font-size:13px;gap:4px}.pat svg{width:24px}
+ .tour{display:flex;flex-direction:column;padding:66px 0 78px;text-align:center;gap:45px}
+ .tour-copy,.preview{width:100%}.preview{max-width:405px}.device{width:min(68%,242px);border-radius:38px;padding:6px}.device img{border-radius:32px}
+ .choices{margin:25px auto;padding:4px}.choices button{padding:9px clamp(9px,3vw,18px);font-size:15px}
+ h3{font-size:21px}article p{font-size:15px;max-width:23em;margin:10px auto 18px}article a{margin:auto;font-size:16px}
+ .questions{display:block;padding:58px 0 66px}.questions h2{margin-bottom:18px}summary{font-size:16px}details p{font-size:15px}
+ footer{padding:30px 0;gap:18px;font-size:14px}footer .brand span{display:none}footer .brand img{width:32px;height:32px}
+}
+@media(max-width:370px){.desktop{display:none}.friend{height:329px}.cta{font-size:15px}.pat{left:-6%}footer .brand{font-size:18px}footer{gap:13px} .choices button{gap:4px}.github{padding:9px 12px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

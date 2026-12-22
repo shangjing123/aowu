@@ -1,0 +1,14 @@
+{
+  "name": "aowu",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "python3 scripts/serve.py --open",
+    "check": "node scripts/check.mjs && node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "0.10.32",
+    "three": "0.183.2"
+  }
+}

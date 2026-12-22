@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {foodSnapshot,courseSnapshot} from '../docs/app/care.js';
+const now=Date.parse('2026-12-10T12:00:00+08:00');
+test('unconfigured stock does not invent a quantity',()=>assert.equal(foodSnapshot(null,now).configured,false));
+test('estimates consumption from the last manual measurement',()=>{const s=foodSnapshot({remainingKg:2,capacityKg:5,dailyGrams:200,recordedAt:'2026-12-08T12:00:00+08:00',warningDays:7},now);assert.equal(s.remaining,1.6);assert.equal(s.days,8);assert.equal(s.low,false)});
+test('stock cannot become negative',()=>{const s=foodSnapshot({remainingKg:1,dailyGrams:500,recordedAt:'2026-12-01T12:00:00+08:00'},now);assert.equal(s.remaining,0);assert.equal(s.low,true)});
+test('zero stock is a valid empty bag, not missing data',()=>assert.equal(foodSnapshot({remainingKg:0,dailyGrams:200,recordedAt:new Date(now).toISOString()},now).daysLabel,0));
+test('bad dates or zero daily consumption do not produce infinity',()=>{assert.equal(foodSnapshot({remainingKg:2,dailyGrams:0,recordedAt:new Date(now).toISOString()},now).configured,false);assert.equal(foodSnapshot({remainingKg:2,dailyGrams:200,recordedAt:'bad'},now).configured,false)});
+test('upcoming course does not show progress',()=>assert.equal(courseSnapshot({courseName:'记录',start:'2027-01-01',end:'2027-01-03'},now).progress,0));
+test('reversed or incomplete treatment dates are rejected',()=>{assert.equal(courseSnapshot({courseName:'记录',start:'2027-01-03',end:'2027-01-01'},now),null);assert.equal(courseSnapshot({courseName:'记录',start:'2027-01-03'},now),null)});
