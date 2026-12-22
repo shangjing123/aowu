@@ -33,7 +33,7 @@ h1 svg{position:absolute;top:100%;width:84%;height:auto;left:-2%;transform:rotat
 .bubble:after{content:"";position:absolute;top:calc(100% - 1px);right:21%;width:32px;height:23px;clip-path:polygon(0 0,76% 0,100% 100%,36% 51%);background:white}
 .bubble svg{position:absolute;top:24%;right:7%;transform:rotate(12deg);width:1.15em}
 .dog{position:absolute;bottom:14%;left:50%;transform:translateX(-50%);width:68%;max-width:min(68%,clamp(327px,28.4vw,430px));aspect-ratio:1;border-radius:50%;touch-action:manipulation}
-.pose{display:block;width:100%;height:100%;background:url("app/assets/corgi-atlas-v4.png") 0 0/300% auto no-repeat}
+.pose{display:block;width:100%;height:100%;background:url("assets/corgi.webp") 0 0/300% auto no-repeat}
 .pose[data-mood="happy"]{background-position:100% 100%}
 .pose[data-mood="run"]{background-position:0% 50%}
 .shadow{width:57%;position:absolute;bottom:12.5%;left:23%;background:radial-gradient(ellipse,#607b3977,transparent 70%);height:9%}
